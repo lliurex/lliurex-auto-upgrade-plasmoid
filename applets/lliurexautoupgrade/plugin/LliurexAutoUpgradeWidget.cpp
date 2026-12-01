@@ -313,7 +313,20 @@ void LliurexAutoUpgradeWidget::disableApplet(){
 
 void LliurexAutoUpgradeWidget::sendNotification(){
     
-   if (QDBusConnection::sessionBus().isConnected()) {
+    if (!QDBusConnection::sessionBus().isConnected()) {
+        return;
+    }
+
+    if (m_isSending) {
+        m_pendingClose = false;
+        m_pendingResend = true;
+        return;
+    }
+    m_pendingClose = false;
+    m_pendingResend = false;
+    m_isSending = true;
+
+    if (QDBusConnection::sessionBus().isConnected()) {
         QDBusMessage msg= QDBusMessage::createMethodCall("org.freedesktop.Notifications",
                                        "/org/freedesktop/Notifications",
                                        "org.freedesktop.Notifications",
@@ -325,6 +338,7 @@ void LliurexAutoUpgradeWidget::sendNotification(){
         QVariantMap hints;
         QString message=notificationBody % ". " % turnOffWarning;
         hints.insert("desktop-entry","lliurex-auto-upgrade-plasmoid");
+        hints.insert("resident",true);
         msg << "LliureX-Auto-Upgrade" << replacesId << "lliurex-auto-upgrade" << message << "" << actions << hints << 0; 
         
         QDBusConnection::sessionBus().callWithCallback(msg,this,
@@ -337,24 +351,41 @@ void LliurexAutoUpgradeWidget::sendNotification(){
 
 void LliurexAutoUpgradeWidget::onNotificationSent(const QDBusMessage &reply){
 
+    m_isSending = false;
+
     if (reply.type()== QDBusMessage::ReplyMessage && !reply.arguments().isEmpty()) {
         lastNotificationId=reply.arguments().at(0).toUInt();
+
+        if (m_pendingClose){
+            m_pendingClose = false;
+            m_pendingResend = false;
+            closeNotificationForced();
+        }else if (m_pendingResend) {
+            m_pendingResend = false;
+            sendNotification();
+
+        }
     }else{
-        lastNotificationId=0;
+        lastNotificationId = 0;
+        m_pendingClose = false;
+        m_pendingResend = false;
     }
 }
 
 void LliurexAutoUpgradeWidget::onNotificationError(const QDBusError &error){
 
+    m_isSending = false;
+    m_pendingClose = false;
+
     qDebug()<<"[LLIUREX-AUTO-UPGRADE]: Unable to send the notification" << error.message();
-    lastNotificationId=0;
+    lastNotificationId = 0;
 
 }
 
 void LliurexAutoUpgradeWidget::onNotificationClosed(uint id, uint reason){
 
-    if (id==lastNotificationId && reason==2){
-        lastNotificationId=0;
+    if (id == lastNotificationId && reason == 2) {
+        lastNotificationId = 0;
     }
 }
 
@@ -370,7 +401,12 @@ void LliurexAutoUpgradeWidget::closeAllNotifications(){
 
 void LliurexAutoUpgradeWidget::closeNotificationForced(){
 
-    if (lastNotificationId !=0){
+    if (m_isSending){
+        m_pendingClose = true;
+        return;
+    }
+
+    if (lastNotificationId != 0){
         if (QDBusConnection::sessionBus().isConnected()) {
             QDBusMessage closeMsg=QDBusMessage::createMethodCall("org.freedesktop.Notifications",
                                        "/org/freedesktop/Notifications",
@@ -379,8 +415,9 @@ void LliurexAutoUpgradeWidget::closeNotificationForced(){
                                        );
             closeMsg << lastNotificationId;
             QDBusConnection::sessionBus().send(closeMsg);
-            lastNotificationId=0;
         }
+        lastNotificationId = 0;
+
     }
 }
 
