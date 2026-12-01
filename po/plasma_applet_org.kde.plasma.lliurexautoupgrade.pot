@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lliurex-auto-upgrade-plasmoid \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 13:52+0200\n"
+"POT-Creation-Date: 2026-12-01 16:05+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -117,57 +117,77 @@ msgstr ""
 msgid "Gathering the package list for the update"
 msgstr ""
 
-#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:162
+#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:163
 #, kde-format
 msgid "Downloading updates for %1"
 msgstr ""
 
-#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:166
+#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:165
+#, kde-format
+msgid "Downloading updates"
+msgstr ""
+
+#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:171
 #, kde-format
 msgid "Updates for %1 have been downloaded"
 msgstr ""
 
-#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:171 ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:177
+#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:173
+#, kde-format
+msgid "Updates have been downloaded"
+msgstr ""
+
+#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:179 ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:185
 #, kde-format
 msgid "All updates downloaded"
 msgstr ""
 
-#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:183 ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:188
+#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:195 ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:197
 #, kde-format
 msgid "The download of updates has reached its limit."
 msgstr ""
 
-#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:193
+#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:203
 #, kde-format
 msgid "Installing updates for %1"
 msgstr ""
 
-#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:201
+#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:205
+#, kde-format
+msgid "Installing updates"
+msgstr ""
+
+#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:215
 #, kde-format
 msgid "Updates for %1 have been installed"
 msgstr ""
 
-#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:213
+#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:217
+#, kde-format
+msgid "Updates have been installed"
+msgstr ""
+
+#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:230
 #, kde-format
 msgid "The system is up to date:"
 msgstr ""
 
-#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:228 ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:233
+#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:249 ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:251
 #, kde-format
 msgid "The update process has reached its limit."
 msgstr ""
 
-#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:239
+#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:257
 #, kde-format
 msgid "Error, the update has failed. Canceling process"
 msgstr ""
 
-#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:302
+#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:320
 #, kde-format
 msgid "Unable to get information from LliureX-Auto-Upgrade"
 msgstr ""
 
-#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:403
+#: ../applets/lliurexautoupgrade/plugin/LliurexAutoUpgradeWidget.cpp:458
 #, kde-format
 msgid "LliureX-Auto-Upgrade is not enabled in this computer"
 msgstr ""

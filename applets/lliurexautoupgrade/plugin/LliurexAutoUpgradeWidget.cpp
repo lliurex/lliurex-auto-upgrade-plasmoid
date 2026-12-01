@@ -159,11 +159,19 @@ void LliurexAutoUpgradeWidget::manageState(LliurexAutoUpgradeWidgetUtils::Upgrad
             break;
 
         case LliurexAutoUpgradeWidgetUtils::UpgradeAction::DownloadingComponent:
-            notificationBody=i18n("Downloading updates for %1",upgradeItem);
+            if (!upgradeItem.isEmpty()){
+                notificationBody=i18n("Downloading updates for %1",upgradeItem);
+            }else{
+                notificationBody=i18n("Downloading updates");
+            }
             break;
 
         case LliurexAutoUpgradeWidgetUtils::UpgradeAction::ComponentDownloaded:
-            notificationBody=i18n("Updates for %1 have been downloaded",upgradeItem);
+            if (!upgradeItem.isEmpty()){
+                notificationBody=i18n("Updates for %1 have been downloaded",upgradeItem);
+            }else{
+                 notificationBody=i18n("Updates have been downloaded");
+            }
             lastUpgradeItem=upgradeItem;
             break;
 
@@ -191,7 +199,11 @@ void LliurexAutoUpgradeWidget::manageState(LliurexAutoUpgradeWidgetUtils::Upgrad
             break;
 
         case LliurexAutoUpgradeWidgetUtils::UpgradeAction::UpdatingComponent:
-            notificationBody=i18n("Installing updates for %1",upgradeItem);
+            if (!upgradeItem.isEmpty()){
+                notificationBody=i18n("Installing updates for %1",upgradeItem);
+            }else{
+                notificationBody=i18n("Installing updates");
+            }
             appendWarning = true;
             showNotification=true;
             persistentNotification=true;
@@ -199,7 +211,11 @@ void LliurexAutoUpgradeWidget::manageState(LliurexAutoUpgradeWidgetUtils::Upgrad
             break;
 
         case LliurexAutoUpgradeWidgetUtils::UpgradeAction::ComponentUpdated:
-            notificationBody=i18n("Updates for %1 have been installed",upgradeItem);
+            if (!upgradeItem.isEmpty()){
+                notificationBody=i18n("Updates for %1 have been installed",upgradeItem);
+            }else{
+                notificationBody=i18n("Updates have been installed");
+            }
             icon = "lliurex-auto-upgrade-ok";
             lastUpgradeItem=upgradeItem;
             useHeadText=true;
