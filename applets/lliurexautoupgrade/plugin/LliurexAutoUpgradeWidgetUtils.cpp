@@ -270,7 +270,7 @@ void LliurexAutoUpgradeWidgetUtils::onPropertiesChanged(const QString &interface
                 }else if (newState.contains("Nothing to execute")){
                     checkFailed=false;
                     actionCode=UpgradeAction::NoChanges;
-                }else if (newState.contains("Failed to")){
+                }else if (newState.contains("Failed to") && !newState.contains("Unattended upgrades")){
                     checkFailed=true;
                     actionCode=UpgradeAction::ProcessError;
                 }else if (newState.contains("Starting unattended upgrades")){
@@ -315,7 +315,7 @@ void LliurexAutoUpgradeWidgetUtils::onPropertiesChanged(const QString &interface
                 }else if (newState.contains("upgrade install limit reached")){
                     updatedFailed=false;
                     actionCode=UpgradeAction::UpdateLimit;
-                }else if (newState.contains("upgrade failed")){
+                }else if (newState.contains("Unattended upgrades failed")){
                     updatedFailed=true;
                     actionCode=UpgradeAction::UpdatedError;
                 }else if (newState.contains("System is up to date.")){
