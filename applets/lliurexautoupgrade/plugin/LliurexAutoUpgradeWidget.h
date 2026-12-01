@@ -96,9 +96,12 @@ private:
 
     TrayStatus m_status = PassiveStatus;
 
-    int m_currentStackIndex=0;
-    bool m_showDetailsBtn=false;
-    bool showUpdatedNotification=false;
+    int m_currentStackIndex = 0;
+    bool m_showDetailsBtn = false;
+    bool showUpdatedNotification = false;
+    bool m_isSending = false;
+    bool m_pendingClose = false;
+    bool m_pendingResend = false;
 
     QString m_iconName = QStringLiteral("lliurex-auto-upgrade-warning");
     QString m_iconNamePh = QStringLiteral("lliurex-auto-upgrade-warning");
